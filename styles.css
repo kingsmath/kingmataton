@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mobile Otamatone Application Styles (Header Overflow Fix & Responsive Scaling)
+   Mobile Otamatone Application Styles (Footer Link 킹수학.com / kingsmath.com)
    ========================================================================== */
 
 @font-face {
@@ -487,24 +487,36 @@ html, body {
     z-index: 10;
 }
 
-/* Footer & Overlay */
+/* Footer & Link */
 .app-footer {
     height: var(--footer-height);
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 0 10px;
+    justify-content: space-between;
+    padding: 0 12px;
     background: rgba(15, 13, 23, 0.95);
     font-size: 0.92rem;
     color: var(--text-muted);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    text-align: center;
-    white-space: normal;
+    position: relative;
+    z-index: 30;
 }
 
-.guide-text .root-tag {
-    color: var(--gold-root);
+.footer-link {
+    color: var(--primary-yellow);
     font-weight: 700;
+    text-decoration: underline;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+    z-index: 35;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.footer-link:hover {
+    color: #FFF;
+    text-shadow: 0 0 8px var(--primary-yellow);
 }
 
 /* Modal Overlay Bilingual Styling */

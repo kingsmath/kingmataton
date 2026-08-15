@@ -1,4 +1,4 @@
-// Main Entry Point for Mobile Otamatone App (English Mode Compact Header Labels Fix)
+// Main Entry Point for Mobile Otamatone App (Footer Link 킹수학.com / kingsmath.com)
 
 import { audioEngine } from './audioEngine.js';
 import { OtamatoneCharacter } from './character.js';
@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const txtModeContinuous = document.getElementById('txtModeContinuous');
     const txtVibrato = document.getElementById('txtVibrato');
     const footerText = document.getElementById('footerText');
+    const footerLink = document.getElementById('footerLink');
     const startTitle = document.getElementById('startTitle');
 
     // Pure Language UI Updater
@@ -73,6 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
             txtModePartition.textContent = '칸';
             txtVibrato.textContent = '떨림';
             footerText.innerHTML = '⬆️ 음높이 ⬇️ &nbsp;|&nbsp; ⬅️ 입벌리기 ➡️';
+            footerLink.textContent = '킹수학.com';
+            footerLink.href = 'https://킹수학.com';
             startTitle.textContent = '킹마타톤';
 
             // Key Select options in Pure KR (다, 라, 마, 바, 사, 가, 나)
@@ -100,11 +103,13 @@ document.addEventListener('DOMContentLoaded', () => {
             scaleSelect.options[7].text = '일본 음계';
             scaleSelect.options[8].text = '반음계';
         } else {
-            // Compact English mode labels to prevent header bar overflow!
+            // Compact English mode labels
             txtModeContinuous.textContent = 'Slide';
             txtModePartition.textContent = 'Tiles';
             txtVibrato.textContent = 'Vib';
             footerText.innerHTML = '⬆️ Pitch ⬇️ &nbsp;|&nbsp; ⬅️ Mouth ➡️';
+            footerLink.textContent = 'kingsmath.com';
+            footerLink.href = 'https://kingsmath.com';
             startTitle.textContent = 'KINGMATATONE';
 
             // Key Select options in Pure EN
