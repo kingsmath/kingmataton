@@ -1,0 +1,615 @@
+/* ==========================================================================
+   Mobile Otamatone Application Styles (Header Overflow Fix & Responsive Scaling)
+   ========================================================================== */
+
+@font-face {
+    font-family: 'OmuDaye';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-01@1.0/omyu_pretty.woff2') format('woff2');
+    font-weight: normal;
+    font-display: swap;
+}
+
+:root {
+    --bg-dark: #14121E;
+    --bg-card: rgba(25, 22, 38, 0.9);
+    --primary-yellow: #FFDC33;
+    --dark-outline: #3D220F;
+    --hat-blue: #2575FC;
+    --hat-dark-blue: #1A54B8;
+    --pastel-pink: #FF7B9C;
+    --coral-red: #FF4D6D;
+    --gold-root: #FFD700;
+    --accent-blue: #4EA8DE;
+    --mint-green: #06D6A0;
+    --text-light: #F8F9FA;
+    --text-muted: #A0AAB2;
+    --font-family: 'OmuDaye', sans-serif;
+    --footer-height: 34px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    font-family: var(--font-family);
+    color: var(--text-light);
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    background: radial-gradient(circle at 50% 30%, #322A4E 0%, #14121E 100%);
+    position: relative;
+}
+
+/* Compact Non-Overflowing Header Bar */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 20;
+    gap: 4px;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow: hidden;
+}
+
+.control-item {
+    display: flex;
+    align-items: center;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.custom-select {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 3px 5px;
+    font-family: var(--font-family);
+    font-size: clamp(0.78rem, 2.5vw, 0.9rem);
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.custom-select option {
+    background: #1E1B2E;
+    color: #FFF;
+}
+
+.segmented-control {
+    display: flex;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.btn-segment {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-family: var(--font-family);
+    font-size: clamp(0.75rem, 2.3vw, 0.88rem);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-segment.active {
+    background: linear-gradient(135deg, var(--coral-red), #E63946);
+    color: #FFF;
+    box-shadow: 0 2px 8px rgba(255, 77, 109, 0.4);
+}
+
+.btn-icon-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-light);
+    padding: 3px 6px;
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: clamp(0.75rem, 2.3vw, 0.88rem);
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.btn-icon-toggle.active {
+    background: rgba(6, 214, 160, 0.3);
+    border-color: var(--mint-green);
+    color: var(--mint-green);
+    box-shadow: 0 0 12px rgba(6, 214, 160, 0.5);
+}
+
+/* Stage & Overlay Character */
+.main-stage {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 2px 4px;
+}
+
+.character-stage-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.75;
+    filter: drop-shadow(0 0 45px rgba(255, 220, 51, 0.5));
+}
+
+/* Floating Title Overlay */
+.character-overlay-title {
+    position: absolute;
+    top: 70px;
+    color: rgba(255, 220, 51, 0.5);
+    font-weight: 900;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    z-index: 10;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    max-width: 90vw;
+    line-height: 1.15;
+}
+
+.character-overlay-title.title-kr {
+    font-size: 2.6rem;
+    letter-spacing: 3px;
+}
+
+.character-overlay-title.title-en {
+    font-size: 1.85rem;
+    letter-spacing: 1.5px;
+}
+
+.otamatone-face-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    animation: noteDanceFloat 3.2s infinite ease-in-out;
+}
+
+@keyframes noteDanceFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* Vector SVG Character Wrapper */
+.note-character-svg-wrapper {
+    position: relative;
+    width: 480px;
+    height: 480px;
+    max-width: 96vw;
+    max-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.08s ease-out;
+}
+
+.character-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Mouth Group Smooth Transition */
+.mouth-group {
+    transition: transform 0.04s ease-out;
+}
+
+/* Note Badge */
+.current-note-badge {
+    position: absolute;
+    bottom: 50px;
+    background: rgba(20, 18, 30, 0.95);
+    border: 2px solid var(--primary-yellow);
+    color: var(--primary-yellow);
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    transition: all 0.15s ease;
+    z-index: 10;
+    white-space: normal;
+    text-align: center;
+}
+
+.current-note-badge.active {
+    background: linear-gradient(135deg, var(--coral-red), var(--primary-yellow));
+    color: #14121E;
+    border-color: #FFF;
+    transform: scale(1.12);
+    box-shadow: 0 0 22px rgba(255, 220, 51, 0.85);
+}
+
+.vibrato-shake {
+    animation: noteWiggle 0.1s infinite alternate ease-in-out;
+}
+
+@keyframes noteWiggle {
+    0% { transform: translate(-6px, 0) rotate(-8deg); }
+    100% { transform: translate(6px, 0) rotate(8deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Touch Ribbon Field */
+.ribbon-wrapper {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.ribbon-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 18, 30, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-radius: 0 0 12px 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Partition Tiles */
+.touch-ribbon.mode-partition {
+    width: 100%;
+    height: 100%;
+}
+
+.partition-grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 3px;
+    padding: 3px;
+}
+
+.partition-tile {
+    flex: 1;
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    cursor: pointer;
+    transition: transform 0.05s ease, background 0.15s ease;
+    overflow: hidden;
+}
+
+.partition-tile .tile-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,77,109,0.1) 0%, rgba(255,209,102,0.02) 50%, rgba(78,168,222,0.1) 100%);
+    opacity: 0.5;
+}
+
+.partition-tile .tile-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.partition-tile .note-name-kr {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.partition-tile.is-root {
+    background: rgba(255, 215, 0, 0.15);
+    border: 1.5px solid var(--gold-root);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+}
+
+.partition-tile.is-root .note-name-kr {
+    color: var(--gold-root);
+    font-size: 1.45rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.root-badge {
+    background: linear-gradient(135deg, var(--gold-root), #FF9F1C);
+    color: #14121E;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(255, 215, 0, 0.5);
+    margin-left: 4px;
+    white-space: nowrap;
+}
+
+.mouth-indicator {
+    position: relative;
+    z-index: 2;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.partition-tile.active {
+    background: linear-gradient(135deg, rgba(255, 77, 109, 0.85), rgba(255, 209, 102, 0.9));
+    transform: scale(0.985);
+    box-shadow: 0 0 22px rgba(255, 77, 109, 0.7);
+}
+
+.partition-tile.active .note-name-kr,
+.partition-tile.active .mouth-indicator {
+    color: #14121E;
+    font-weight: 700;
+}
+
+/* Continuous Ribbon */
+.touch-ribbon.mode-continuous {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.continuous-ribbon-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.continuous-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(78, 168, 222, 0.2) 0%, rgba(255, 117, 143, 0.2) 50%, rgba(255, 209, 102, 0.2) 100%);
+}
+
+.ticks-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ribbon-tick {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    transform: translateY(-50%);
+}
+
+.ribbon-tick .tick-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.ribbon-tick.is-root .tick-line {
+    height: 2px;
+    background: var(--gold-root);
+    box-shadow: 0 0 8px var(--gold-root);
+}
+
+.ribbon-tick .tick-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    margin-left: 10px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    white-space: nowrap;
+}
+
+.ribbon-tick.is-root .tick-label {
+    color: var(--gold-root);
+    font-size: 1.05rem;
+}
+
+.active-touch-indicator {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background: var(--primary-yellow);
+    border: 3px solid #FFF;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 25px var(--primary-yellow), 0 0 12px var(--coral-red);
+    display: none;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Footer & Overlay */
+.app-footer {
+    height: var(--footer-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    background: rgba(15, 13, 23, 0.95);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    white-space: normal;
+}
+
+.guide-text .root-tag {
+    color: var(--gold-root);
+    font-weight: 700;
+}
+
+/* Modal Overlay Bilingual Styling */
+.start-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 16, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 20px;
+    transition: opacity 0.25s ease;
+    touch-action: auto;
+    pointer-events: auto;
+}
+
+.start-card {
+    background: linear-gradient(145deg, rgba(42, 36, 64, 0.98), rgba(20, 18, 30, 0.98));
+    border: 2px solid rgba(255, 209, 102, 0.4);
+    border-radius: 28px;
+    padding: 32px 24px;
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    pointer-events: auto;
+}
+
+.start-icon {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+    animation: bounce 1.5s infinite ease-in-out;
+}
+
+.start-card h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: var(--primary-yellow);
+}
+
+.start-title-en {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-top: -2px;
+    margin-bottom: 14px;
+    letter-spacing: 1.2px;
+}
+
+.desc-kr {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.desc-en {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 22px;
+}
+
+.start-lang-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    pointer-events: auto;
+}
+
+.lang-choice-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-family: var(--font-family);
+    font-size: 1.3rem;
+    font-weight: 700;
+    border: 2px solid transparent;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 100000;
+    touch-action: manipulation;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lang-choice-btn.btn-kr {
+    background: linear-gradient(135deg, var(--coral-red), #E63946);
+    color: #FFF;
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+}
+
+.lang-choice-btn.btn-en {
+    background: linear-gradient(135deg, #4EA8DE, #4895EF);
+    color: #FFF;
+    box-shadow: 0 6px 20px rgba(78, 168, 222, 0.4);
+}
+
+.lang-choice-btn:active {
+    transform: scale(0.95);
+}

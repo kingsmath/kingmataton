@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>킹마타톤 (KINGMATATONE)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Compact Single-Line Header Bar -->
+        <header class="top-bar">
+            <!-- Key Selector (Default: C/다) -->
+            <div class="control-item">
+                <select id="keySelect" class="custom-select" title="조">
+                    <option value="C" selected>다</option>
+                    <option value="C#">올림 다</option>
+                    <option value="D">라</option>
+                    <option value="D#">올림 라</option>
+                    <option value="E">마</option>
+                    <option value="F">바</option>
+                    <option value="F#">올림 바</option>
+                    <option value="G">사</option>
+                    <option value="G#">올림 사</option>
+                    <option value="A">가</option>
+                    <option value="A#">올림 가</option>
+                    <option value="B">나</option>
+                </select>
+            </div>
+
+            <!-- Scale Selector (Default: Major/장음계) -->
+            <div class="control-item">
+                <select id="scaleSelect" class="custom-select" title="스케일">
+                    <option value="major" selected>장음계</option>
+                    <option value="minor">단음계</option>
+                    <option value="pentatonicMajor">오음계</option>
+                    <option value="pentatonicMinor">마이너 오음계</option>
+                    <option value="blues">블루스</option>
+                    <option value="dorian">도리안</option>
+                    <option value="arabic">아랍 음계</option>
+                    <option value="insen">일본 음계</option>
+                    <option value="chromatic">반음계</option>
+                </select>
+            </div>
+
+            <!-- Mode Toggle (Default: 연속) -->
+            <div class="control-item mode-toggle-item">
+                <div class="segmented-control">
+                    <button id="btnContinuousMode" class="btn-segment active">
+                        <span id="txtModeContinuous">연속</span>
+                    </button>
+                    <button id="btnPartitionMode" class="btn-segment">
+                        <span id="txtModePartition">칸</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vibrato Button (떨림) -->
+            <button id="btnVibrato" class="btn-icon-toggle">
+                <span id="txtVibrato">떨림</span>
+            </button>
+        </header>
+
+        <!-- Main Fullscreen Stage Area -->
+        <main class="main-stage">
+            <!-- Transparent Character Background Overlay -->
+            <div id="characterStage" class="character-stage-container"></div>
+
+            <!-- Fullscreen Touch Ribbon Playing Field -->
+            <div class="ribbon-wrapper">
+                <div id="touchRibbonContainer" class="ribbon-container"></div>
+            </div>
+        </main>
+
+        <!-- Footer Guide (Emoji Controls: ⬆️ 음높이 ⬇️ | ⬅️ 입벌리기 ➡️) -->
+        <footer class="app-footer">
+            <div class="guide-text" id="footerText">
+                ⬆️ 음높이 ⬇️ &nbsp;|&nbsp; ⬅️ 입벌리기 ➡️
+            </div>
+        </footer>
+
+        <!-- Initial Language Choice Start Overlay (Bilingual KR & EN) -->
+        <div id="audioStartOverlay" class="start-overlay">
+            <div class="start-card">
+                <div class="start-icon">👑</div>
+                <h2 id="startTitle">킹마타톤</h2>
+                <div class="start-title-en">KINGMATATONE</div>
+                
+                <!-- Bilingual Instruction Texts -->
+                <p class="desc-kr">언어를 선택하면 연주가 시작됩니다!</p>
+                <p class="desc-en">Select a language to start playing!</p>
+
+                <!-- Initial Language Choice Buttons -->
+                <div class="start-lang-btn-group">
+                    <button class="lang-choice-btn btn-kr" id="btnChooseKr">
+                        <span class="flag">🇰🇷</span>
+                        <span class="txt">한글</span>
+                    </button>
+                    <button class="lang-choice-btn btn-en" id="btnChooseEn">
+                        <span class="flag">🇺🇸</span>
+                        <span class="txt">English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
