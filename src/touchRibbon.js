@@ -1,4 +1,4 @@
-// Touch Ribbon Controller (Removed Ribbon Header Hint Bar, Pure KR/EN i18n)
+// Touch Ribbon Controller (Partition Mode 100% Exact Bounding Hit Test Fix)
 
 import { positionToFreq, positionToScaleNote, getScaleNotes } from './scales.js';
 
@@ -159,21 +159,21 @@ export class TouchRibbon {
         const clientX = e.clientX;
         const clientY = e.clientY;
 
-        const mouthX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const pitchRatio = Math.max(0, Math.min(1, 1 - ((clientY - rect.top) / rect.height)));
+        const mouthX = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        const pitchRatio = Math.max(0, Math.min(1, 1 - ((clientY - rect.top) / Math.max(1, rect.height))));
 
-        return { mouthX, pitchRatio, clientY, rect };
+        return { mouthX, pitchRatio, clientX, clientY, rect };
     }
 
     handlePointerDown(e) {
         this.activePointerId = e.pointerId;
         this.element.setPointerCapture(e.pointerId);
 
-        const { mouthX, pitchRatio } = this.getTouchCoords(e);
+        const { mouthX, pitchRatio, clientX, clientY } = this.getTouchCoords(e);
         this.mouthX = mouthX;
         this.pitchRatio = pitchRatio;
 
-        this.calculateNoteAndFreq(pitchRatio);
+        this.calculateNoteAndFreq(pitchRatio, clientX, clientY);
         this.updateActiveTileHighlight(e);
 
         this.onNoteStart({
@@ -187,11 +187,11 @@ export class TouchRibbon {
     handlePointerMove(e) {
         if (this.activePointerId !== e.pointerId) return;
 
-        const { mouthX, pitchRatio } = this.getTouchCoords(e);
+        const { mouthX, pitchRatio, clientX, clientY } = this.getTouchCoords(e);
         this.mouthX = mouthX;
         this.pitchRatio = pitchRatio;
 
-        this.calculateNoteAndFreq(pitchRatio);
+        this.calculateNoteAndFreq(pitchRatio, clientX, clientY);
         this.updateActiveTileHighlight(e);
 
         this.onNoteChange({
@@ -214,8 +214,27 @@ export class TouchRibbon {
         }
     }
 
-    calculateNoteAndFreq(pitchRatio) {
+    calculateNoteAndFreq(pitchRatio, clientX, clientY) {
         if (this.mode === 'partition') {
+            const displayNotes = [...this.scaleNotes].reverse();
+            const grid = this.element.querySelector('.partition-grid');
+            
+            if (grid && clientY !== undefined) {
+                const gridRect = grid.getBoundingClientRect();
+                const relativeY = clientY - gridRect.top;
+                const normY = Math.max(0, Math.min(0.9999, relativeY / Math.max(1, gridRect.height)));
+                
+                // 100% exact mathematical mapping to physical partition tile lines!
+                const tileIndex = Math.floor(normY * displayNotes.length);
+                const selectedNote = displayNotes[tileIndex];
+                
+                if (selectedNote) {
+                    this.currentNote = selectedNote;
+                    this.currentFreq = selectedNote.freq;
+                    return;
+                }
+            }
+            
             this.currentNote = positionToScaleNote(pitchRatio, this.scaleNotes);
             this.currentFreq = this.currentNote.freq;
         } else {
